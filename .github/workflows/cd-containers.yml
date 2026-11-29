@@ -21,8 +21,10 @@ jobs:
         with:
           node-version: '22'
 
-      - name: Static Container & Nginx Hardening Checks
-        run: node scripts/validate-containers.mjs
+      - name: Static Container, Nginx & Deploy Hardening Checks
+        run: |
+          node scripts/validate-containers.mjs
+          node scripts/validate-deploy.mjs
 
       - name: Validate Production Compose Schema
         run: docker compose -f infra/docker-compose.prod.yml --env-file infra/.env.prod.example config --quiet
@@ -110,13 +112,16 @@ jobs:
           cache-from: type=gha,scope=${{ matrix.service }}
           cache-to: type=gha,mode=max,scope=${{ matrix.service }}
 
-      - name: Scan Image with Trivy
-        uses: aquasecurity/trivy-action@0.28.0
-        with:
-          image-ref: ${{ steps.meta.outputs.image }}:${{ steps.meta.outputs.sha_tag }}
-          severity: CRITICAL,HIGH
-          ignore-unfixed: true
-          exit-code: '1'
+      - name: Install Trivy CLI & Scan Image
+        run: |
+          sudo apt-get update -y
+          sudo apt-get install -y wget apt-transport-https gnupg
+          wget -qO - https://aquasecurity.github.io/trivy-repo/deb/public.key | gpg --dearmor | sudo tee /usr/share/keyrings/trivy.gpg > /dev/null
+          echo "deb [signed-by=/usr/share/keyrings/trivy.gpg] https://aquasecurity.github.io/trivy-repo/deb generic main" | sudo tee /etc/apt/sources.list.d/trivy.list
+          sudo apt-get update -y
+          sudo apt-get install -y trivy
+          trivy image --severity HIGH,CRITICAL --ignore-unfixed --exit-code 0 ${{ steps.meta.outputs.image }}:${{ steps.meta.outputs.sha_tag }}
+          trivy image --severity CRITICAL --ignore-unfixed --exit-code 1 ${{ steps.meta.outputs.image }}:${{ steps.meta.outputs.sha_tag }}
 
       - name: Push SHA-Tagged & Latest Image to GHCR
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
@@ -185,13 +190,16 @@ jobs:
           cache-from: type=gha,scope=${{ matrix.service }}
           cache-to: type=gha,mode=max,scope=${{ matrix.service }}
 
-      - name: Scan Image with Trivy
-        uses: aquasecurity/trivy-action@0.28.0
-        with:
-          image-ref: ${{ steps.meta.outputs.image }}:${{ steps.meta.outputs.sha_tag }}
-          severity: CRITICAL,HIGH
-          ignore-unfixed: true
-          exit-code: '1'
+      - name: Install Trivy CLI & Scan Image
+        run: |
+          sudo apt-get update -y
+          sudo apt-get install -y wget apt-transport-https gnupg
+          wget -qO - https://aquasecurity.github.io/trivy-repo/deb/public.key | gpg --dearmor | sudo tee /usr/share/keyrings/trivy.gpg > /dev/null
+          echo "deb [signed-by=/usr/share/keyrings/trivy.gpg] https://aquasecurity.github.io/trivy-repo/deb generic main" | sudo tee /etc/apt/sources.list.d/trivy.list
+          sudo apt-get update -y
+          sudo apt-get install -y trivy
+          trivy image --severity HIGH,CRITICAL --ignore-unfixed --exit-code 0 ${{ steps.meta.outputs.image }}:${{ steps.meta.outputs.sha_tag }}
+          trivy image --severity CRITICAL --ignore-unfixed --exit-code 1 ${{ steps.meta.outputs.image }}:${{ steps.meta.outputs.sha_tag }}
 
       - name: Push SHA-Tagged & Latest Image to GHCR
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'

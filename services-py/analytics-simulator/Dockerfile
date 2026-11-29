@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1.7
-FROM python:3.12.9-slim-bookworm AS builder
+FROM python:3.12-slim-bookworm AS builder
 
 ENV PYTHONDONTWRITEBYTECODE=1
 ENV PYTHONUNBUFFERED=1
@@ -14,9 +14,9 @@ RUN pip install --no-cache-dir --upgrade pip \
 
 COPY services-py/analytics-simulator/pyproject.toml ./pyproject.toml
 COPY services-py/analytics-simulator/src ./src
-RUN pip install --no-cache-dir --no-deps .
+RUN touch README.md && pip install --no-cache-dir --no-deps .
 
-FROM python:3.12.9-slim-bookworm AS runner
+FROM python:3.12-slim-bookworm AS runner
 
 ENV PYTHONDONTWRITEBYTECODE=1
 ENV PYTHONUNBUFFERED=1
@@ -24,7 +24,9 @@ ENV PATH="/opt/venv/bin:$PATH"
 ENV APP_PORT=3011
 WORKDIR /app
 
-RUN useradd --uid 10001 --create-home --shell /usr/sbin/nologin appuser
+RUN apt-get update && apt-get upgrade -y \
+  && rm -rf /var/lib/apt/lists/* \
+  && useradd --uid 10001 --create-home --shell /usr/sbin/nologin appuser
 
 COPY --from=builder --chown=appuser:appuser /opt/venv /opt/venv
 COPY --from=builder --chown=appuser:appuser /build/src ./src

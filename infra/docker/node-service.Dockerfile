@@ -6,10 +6,8 @@ ARG SERVICE_PKG
 ARG SERVICE_PORT=3001
 ARG HEALTH_PATH=/health
 
-FROM node:22.14.0-alpine3.21 AS base
-ENV PNPM_HOME="/pnpm"
-ENV PATH="$PNPM_HOME:$PATH"
-RUN corepack enable && corepack prepare pnpm@11.2.2 --activate
+FROM node:22-alpine AS base
+RUN npm install -g pnpm@11.2.2
 WORKDIR /app
 
 FROM base AS builder
@@ -28,6 +26,7 @@ COPY apps/swap-service/package.json ./apps/swap-service/package.json
 COPY apps/saga-orchestrator/package.json ./apps/saga-orchestrator/package.json
 COPY apps/groupbuy-service/package.json ./apps/groupbuy-service/package.json
 COPY apps/notification-service/package.json ./apps/notification-service/package.json
+COPY apps/web-app/package.json ./apps/web-app/package.json
 
 RUN pnpm install --frozen-lockfile --filter "${SERVICE_PKG}..."
 
@@ -44,11 +43,20 @@ RUN apk add --no-cache python3 make g++
 
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 COPY libs/common/package.json ./libs/common/package.json
-COPY apps/${SERVICE_NAME}/package.json ./apps/${SERVICE_NAME}/package.json
+COPY apps/api-gateway/package.json ./apps/api-gateway/package.json
+COPY apps/auth-service/package.json ./apps/auth-service/package.json
+COPY apps/shop-service/package.json ./apps/shop-service/package.json
+COPY apps/catalog-service/package.json ./apps/catalog-service/package.json
+COPY apps/inventory-service/package.json ./apps/inventory-service/package.json
+COPY apps/swap-service/package.json ./apps/swap-service/package.json
+COPY apps/saga-orchestrator/package.json ./apps/saga-orchestrator/package.json
+COPY apps/groupbuy-service/package.json ./apps/groupbuy-service/package.json
+COPY apps/notification-service/package.json ./apps/notification-service/package.json
+COPY apps/web-app/package.json ./apps/web-app/package.json
 
 RUN pnpm install --prod --frozen-lockfile --filter "${SERVICE_PKG}..."
 
-FROM node:22.14.0-alpine3.21 AS runner
+FROM node:22-alpine AS runner
 ARG SERVICE_NAME
 ARG SERVICE_PORT=3001
 ARG HEALTH_PATH=/health
@@ -57,6 +65,8 @@ ENV NODE_ENV=production
 ENV PORT=${SERVICE_PORT}
 ENV HEALTH_PATH=${HEALTH_PATH}
 WORKDIR /app
+
+RUN apk upgrade --no-cache
 
 COPY --from=prod-deps --chown=node:node /app/node_modules ./node_modules
 COPY --from=prod-deps --chown=node:node /app/libs/common ./libs/common

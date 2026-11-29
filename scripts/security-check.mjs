@@ -8,7 +8,7 @@ const FORBIDDEN_TRACKED_FILES = [
   /(^|\/)id_rsa(\.pub)?$/i,
 ];
 
-const ALLOWED_ENV_EXAMPLES = /(^|\/)\.env\.(example|sample|template)$/i;
+const ALLOWED_ENV_EXAMPLES = /(^|\/)\.env(\.[^/]+)?\.(example|sample|template)$/i;
 
 const SECRET_PATTERNS = [
   { name: 'Private Key Block', regex: /-----BEGIN (RSA |EC |DSA |OPENSSH )?PRIVATE KEY-----/ },
