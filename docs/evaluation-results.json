@@ -1,0 +1,325 @@
+{
+  "schemaVersion": "1.0.0",
+  "seeds": [11, 22, 33, 42, 77],
+  "horizonDays": 60,
+  "skusPerShop": 15,
+  "sweeps": {
+    "acceptanceRate": [
+      {
+        "label": "accept_25pct",
+        "params": {
+          "shopCount": 15,
+          "skusPerShop": 15,
+          "days": 60,
+          "acceptanceRate": 0.25,
+          "radiusKm": 5.0,
+          "seeds": [11, 22, 33, 42, 77]
+        },
+        "withoutExchange": {
+          "deadStockValueInrMean": 17205.1,
+          "stockoutRatePctMean": 5.538
+        },
+        "withExchange": {
+          "deadStockValueInrMean": 10194.7,
+          "stockoutRatePctMean": 4.634
+        },
+        "impact": {
+          "deadStockReductionPctMean": 40.42,
+          "deadStockReductionPctStd": 5.42,
+          "stockoutReductionPctMean": 16.31,
+          "stockoutReductionPctStd": 2.73,
+          "cashReleasedInrMean": 6309.45,
+          "cashReleasedInrStd": 2200.0,
+          "groupbuySavingsInrMean": 157162.18,
+          "groupbuySavingsInrStd": 40636.26,
+          "swapsCompletedMean": 40.8,
+          "swapsCompletedStd": 8.53
+        }
+      },
+      {
+        "label": "accept_45pct",
+        "params": {
+          "shopCount": 15,
+          "skusPerShop": 15,
+          "days": 60,
+          "acceptanceRate": 0.45,
+          "radiusKm": 5.0,
+          "seeds": [11, 22, 33, 42, 77]
+        },
+        "withoutExchange": {
+          "deadStockValueInrMean": 17205.1,
+          "stockoutRatePctMean": 5.538
+        },
+        "withExchange": {
+          "deadStockValueInrMean": 7936.35,
+          "stockoutRatePctMean": 4.347
+        },
+        "impact": {
+          "deadStockReductionPctMean": 55.97,
+          "deadStockReductionPctStd": 11.32,
+          "stockoutReductionPctMean": 21.47,
+          "stockoutReductionPctStd": 2.21,
+          "cashReleasedInrMean": 8342.01,
+          "cashReleasedInrStd": 1691.09,
+          "groupbuySavingsInrMean": 157162.18,
+          "groupbuySavingsInrStd": 40636.26,
+          "swapsCompletedMean": 58.8,
+          "swapsCompletedStd": 8.17
+        }
+      },
+      {
+        "label": "accept_65pct",
+        "params": {
+          "shopCount": 15,
+          "skusPerShop": 15,
+          "days": 60,
+          "acceptanceRate": 0.65,
+          "radiusKm": 5.0,
+          "seeds": [11, 22, 33, 42, 77]
+        },
+        "withoutExchange": {
+          "deadStockValueInrMean": 17205.1,
+          "stockoutRatePctMean": 5.538
+        },
+        "withExchange": {
+          "deadStockValueInrMean": 6237.92,
+          "stockoutRatePctMean": 4.145
+        },
+        "impact": {
+          "deadStockReductionPctMean": 64.79,
+          "deadStockReductionPctStd": 7.94,
+          "stockoutReductionPctMean": 25.1,
+          "stockoutReductionPctStd": 4.51,
+          "cashReleasedInrMean": 9870.64,
+          "cashReleasedInrStd": 2652.29,
+          "groupbuySavingsInrMean": 157162.18,
+          "groupbuySavingsInrStd": 40636.26,
+          "swapsCompletedMean": 67.0,
+          "swapsCompletedStd": 13.82
+        }
+      }
+    ],
+    "radiusKm": [
+      {
+        "label": "radius_2km",
+        "params": {
+          "shopCount": 15,
+          "skusPerShop": 15,
+          "days": 60,
+          "acceptanceRate": 0.45,
+          "radiusKm": 2.0,
+          "seeds": [11, 22, 33, 42, 77]
+        },
+        "withoutExchange": {
+          "deadStockValueInrMean": 17205.1,
+          "stockoutRatePctMean": 5.538
+        },
+        "withExchange": {
+          "deadStockValueInrMean": 9410.9,
+          "stockoutRatePctMean": 4.53
+        },
+        "impact": {
+          "deadStockReductionPctMean": 46.43,
+          "deadStockReductionPctStd": 9.57,
+          "stockoutReductionPctMean": 18.15,
+          "stockoutReductionPctStd": 6.11,
+          "cashReleasedInrMean": 7014.9,
+          "cashReleasedInrStd": 2099.68,
+          "groupbuySavingsInrMean": 155132.9,
+          "groupbuySavingsInrStd": 41195.76,
+          "swapsCompletedMean": 44.8,
+          "swapsCompletedStd": 12.34
+        }
+      },
+      {
+        "label": "radius_4km",
+        "params": {
+          "shopCount": 15,
+          "skusPerShop": 15,
+          "days": 60,
+          "acceptanceRate": 0.45,
+          "radiusKm": 4.0,
+          "seeds": [11, 22, 33, 42, 77]
+        },
+        "withoutExchange": {
+          "deadStockValueInrMean": 17205.1,
+          "stockoutRatePctMean": 5.538
+        },
+        "withExchange": {
+          "deadStockValueInrMean": 7753.21,
+          "stockoutRatePctMean": 4.32
+        },
+        "impact": {
+          "deadStockReductionPctMean": 56.14,
+          "deadStockReductionPctStd": 7.91,
+          "stockoutReductionPctMean": 21.97,
+          "stockoutReductionPctStd": 4.62,
+          "cashReleasedInrMean": 8506.83,
+          "cashReleasedInrStd": 2147.65,
+          "groupbuySavingsInrMean": 157162.18,
+          "groupbuySavingsInrStd": 40636.26,
+          "swapsCompletedMean": 56.6,
+          "swapsCompletedStd": 12.42
+        }
+      },
+      {
+        "label": "radius_6km",
+        "params": {
+          "shopCount": 15,
+          "skusPerShop": 15,
+          "days": 60,
+          "acceptanceRate": 0.45,
+          "radiusKm": 6.0,
+          "seeds": [11, 22, 33, 42, 77]
+        },
+        "withoutExchange": {
+          "deadStockValueInrMean": 17205.1,
+          "stockoutRatePctMean": 5.538
+        },
+        "withExchange": {
+          "deadStockValueInrMean": 7354.91,
+          "stockoutRatePctMean": 4.35
+        },
+        "impact": {
+          "deadStockReductionPctMean": 57.41,
+          "deadStockReductionPctStd": 5.71,
+          "stockoutReductionPctMean": 21.45,
+          "stockoutReductionPctStd": 4.14,
+          "cashReleasedInrMean": 8865.32,
+          "cashReleasedInrStd": 2584.79,
+          "groupbuySavingsInrMean": 157162.18,
+          "groupbuySavingsInrStd": 40636.26,
+          "swapsCompletedMean": 55.8,
+          "swapsCompletedStd": 10.13
+        }
+      }
+    ],
+    "networkDensity": [
+      {
+        "label": "shops_4",
+        "params": {
+          "shopCount": 4,
+          "skusPerShop": 15,
+          "days": 60,
+          "acceptanceRate": 0.45,
+          "radiusKm": 5.0,
+          "seeds": [11, 22, 33, 42, 77]
+        },
+        "withoutExchange": {
+          "deadStockValueInrMean": 4317.22,
+          "stockoutRatePctMean": 5.311
+        },
+        "withExchange": {
+          "deadStockValueInrMean": 2328.47,
+          "stockoutRatePctMean": 4.261
+        },
+        "impact": {
+          "deadStockReductionPctMean": 44.02,
+          "deadStockReductionPctStd": 14.05,
+          "stockoutReductionPctMean": 19.26,
+          "stockoutReductionPctStd": 7.71,
+          "cashReleasedInrMean": 1789.9,
+          "cashReleasedInrStd": 937.15,
+          "groupbuySavingsInrMean": 36328.35,
+          "groupbuySavingsInrStd": 7402.43,
+          "swapsCompletedMean": 12.2,
+          "swapsCompletedStd": 2.59
+        }
+      },
+      {
+        "label": "shops_10",
+        "params": {
+          "shopCount": 10,
+          "skusPerShop": 15,
+          "days": 60,
+          "acceptanceRate": 0.45,
+          "radiusKm": 5.0,
+          "seeds": [11, 22, 33, 42, 77]
+        },
+        "withoutExchange": {
+          "deadStockValueInrMean": 11251.37,
+          "stockoutRatePctMean": 5.387
+        },
+        "withExchange": {
+          "deadStockValueInrMean": 6238.26,
+          "stockoutRatePctMean": 4.358
+        },
+        "impact": {
+          "deadStockReductionPctMean": 42.93,
+          "deadStockReductionPctStd": 10.96,
+          "stockoutReductionPctMean": 19.15,
+          "stockoutReductionPctStd": 5.28,
+          "cashReleasedInrMean": 4511.87,
+          "cashReleasedInrStd": 1809.66,
+          "groupbuySavingsInrMean": 103827.6,
+          "groupbuySavingsInrStd": 28018.86,
+          "swapsCompletedMean": 31.0,
+          "swapsCompletedStd": 7.42
+        }
+      },
+      {
+        "label": "shops_20",
+        "params": {
+          "shopCount": 20,
+          "skusPerShop": 15,
+          "days": 60,
+          "acceptanceRate": 0.45,
+          "radiusKm": 5.0,
+          "seeds": [11, 22, 33, 42, 77]
+        },
+        "withoutExchange": {
+          "deadStockValueInrMean": 22725.37,
+          "stockoutRatePctMean": 5.572
+        },
+        "withExchange": {
+          "deadStockValueInrMean": 7696.02,
+          "stockoutRatePctMean": 4.211
+        },
+        "impact": {
+          "deadStockReductionPctMean": 67.47,
+          "deadStockReductionPctStd": 9.34,
+          "stockoutReductionPctMean": 24.42,
+          "stockoutReductionPctStd": 5.42,
+          "cashReleasedInrMean": 13526.6,
+          "cashReleasedInrStd": 3816.59,
+          "groupbuySavingsInrMean": 215113.26,
+          "groupbuySavingsInrStd": 54866.05,
+          "swapsCompletedMean": 86.6,
+          "swapsCompletedStd": 21.15
+        }
+      },
+      {
+        "label": "shops_30",
+        "params": {
+          "shopCount": 30,
+          "skusPerShop": 15,
+          "days": 60,
+          "acceptanceRate": 0.45,
+          "radiusKm": 5.0,
+          "seeds": [11, 22, 33, 42, 77]
+        },
+        "withoutExchange": {
+          "deadStockValueInrMean": 34653.3,
+          "stockoutRatePctMean": 5.471
+        },
+        "withExchange": {
+          "deadStockValueInrMean": 9946.11,
+          "stockoutRatePctMean": 4.01
+        },
+        "impact": {
+          "deadStockReductionPctMean": 72.5,
+          "deadStockReductionPctStd": 6.49,
+          "stockoutReductionPctMean": 26.67,
+          "stockoutReductionPctStd": 6.86,
+          "cashReleasedInrMean": 22236.77,
+          "cashReleasedInrStd": 5610.97,
+          "groupbuySavingsInrMean": 317397.41,
+          "groupbuySavingsInrStd": 82695.57,
+          "swapsCompletedMean": 144.8,
+          "swapsCompletedStd": 34.82
+        }
+      }
+    ]
+  },
+  "resultsSha256": "448c4ef6c3ce9539cc3c9207a900afa0c93be54d3d92b1aaf6aceb46fdc00eef"
+}
