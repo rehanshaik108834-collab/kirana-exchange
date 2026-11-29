@@ -50,6 +50,11 @@ jobs:
           pnpm --filter @kirana/notification-service build
           pnpm --filter @kirana/notification-service test
           pnpm --filter @kirana/web-app test
+          pnpm --filter @kirana/web-app build
+          pnpm --filter @kirana/web-app typecheck:e2e
+
+      - name: Phase 14 Load & Evaluation Artifact Validation
+        run: node scripts/validate-phase14.mjs
 
       - name: Python Setup
         uses: actions/setup-python@v5
