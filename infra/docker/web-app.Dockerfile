@@ -2,6 +2,7 @@
 # Multi-stage React PWA build served by unprivileged Nginx reverse proxy (non-root UID 101).
 
 FROM node:22-alpine AS builder
+ENV HUSKY=0
 RUN npm install -g pnpm@11.2.2
 WORKDIR /app
 
@@ -27,6 +28,9 @@ COPY apps/web-app ./apps/web-app
 RUN pnpm --filter @kirana/web-app build
 
 FROM nginxinc/nginx-unprivileged:1.27-alpine AS runner
+
+USER root
+RUN apk upgrade --no-cache
 
 COPY --chown=101:101 infra/nginx/default.conf /etc/nginx/conf.d/default.conf
 COPY --from=builder --chown=101:101 /app/apps/web-app/dist /usr/share/nginx/html

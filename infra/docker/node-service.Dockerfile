@@ -7,6 +7,7 @@ ARG SERVICE_PORT=3001
 ARG HEALTH_PATH=/health
 
 FROM node:22-alpine AS base
+ENV HUSKY=0
 RUN npm install -g pnpm@11.2.2
 WORKDIR /app
 
